@@ -1,0 +1,8 @@
+Problem Statement
+
+High-traffic locations such as stadiums, concert venues, religious places, educational institutions and commercial areas frequently experience severe vehicle congestion during peak hours and mass gatherings. Sudden increases in vehicle movement, limited road capacity, inadequate parking facilities and inefficient traffic distribution make it difficult for traffic managers to identify congestion hotspots and manage vehicle movement effectively.
+
+Existing traffic-management arrangements often rely on manual monitoring, temporary diversions and separate surveillance systems, which may not provide a unified, data-driven understanding of traffic conditions.
+
+Therefore, there is a need for an AI-based traffic analysis and decision-support system that uses computer vision to detect, track and count vehicles, estimate traffic density and speed, identify congestion hotspots, analyse historical traffic patterns and recommend suitable alternative routes to assist traffic authorities in improving traffic flow.
+
