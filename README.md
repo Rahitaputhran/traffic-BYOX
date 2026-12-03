@@ -14,3 +14,11 @@ I will use two laptops connected to the same Wi-Fi network.
 - Receives the video stream through the network using its IP address.
 - Uses OpenCV's `VideoCapture()` function to access the incoming stream.
 - Extracts individual frames for further processing.
+
+  Integration with CampusFlow
+
+I will pass the received video frames to the vehicle detection and tracking pipeline using YOLO, OpenCV and ByteTrack. This will allow me to analyse vehicle movement, classify vehicles, monitor traffic conditions and study parking occupancy.
+
+  Objective
+
+To establish a real-time video acquisition pipeline that simulates CCTV input and enables me to develop and test the CampusFlow backend without requiring direct access to a physical camera.
