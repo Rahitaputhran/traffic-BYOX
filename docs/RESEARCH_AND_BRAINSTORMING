@@ -1,88 +1,111 @@
-Our project is trying to answer, 
-1. Where is traffic congestion happening?
-2. Why is traffic getting accumulated, and which roads or exits are causing the problem?
-3. What alternative routes or traffic-management arrangements could help clear the congestion?
+# Research and Brainstorming
 
-Real-world examples across India
+## 1. Core Research Questions
 
-1. Stadiums and cricket matches (eg:M. Chinnaswamy Stadium – Bengaluru, Narendra Modi Stadium – Ahmedabad)
-2. Concerts and large entertainment events (eg:Diljit Dosanjh concert – Bengaluru, 2024, Concert venues – Delhi NCR)
-3. Religious places and pilgrimage destinations (eg:Tirumala Tirupati Temple, Shri Jagannath Temple)
-4. Schools, colleges and educational institutions 
-5. Restaurants, malls and commercial areas
+| # | Research question | Purpose |
+|---:|---|---|
+| 1 | Where is traffic congestion occurring? | Identify congested roads, junctions, exits, parking areas, and surrounding routes. |
+| 2 | Why is traffic accumulating, and which roads or exits are causing the problem? | Understand congestion causes and locate primary bottlenecks. |
+| 3 | What alternative routes or traffic-management arrangements could help clear congestion? | Compare and recommend practical traffic-management responses. |
 
+---
 
-Existing systems and their limitations
+## 2. Real-World Use Cases
 
-| Existing solution  | 	What it does  |	 What is still missing  |
-|  CCTV cameras  | 	Monitor roads visually  |	Often requires manual monitoring and interpretation  |
-|  Traffic police  |	Manage traffic manually	 |  Limited manpower across many junctions  |
-|  Google Maps	 |  Displays traffic conditions and routes  |	Does not automatically provide a venue-specific traffic-management plan to the authorities  |
-|  Traffic barricades  |	Restrict or redirect vehicles  |	Can transfer congestion to neighbouring roads  |
-|  Parking management	|  Organises vehicle parking  | 	Does not necessarily coordinate surrounding road traffic  |
-|  Traffic advisories  |	Inform the public about diversions	 | May not adapt to rapidly changing traffic conditions  |
+| Location type | Example scenarios |
+|---|---|
+| Stadiums | M. Chinnaswamy Stadium - Bengaluru and Narendra Modi Stadium - Ahmedabad |
+| Concert venues | Diljit Dosanjh concert - Bengaluru, 2024, and concert venues across Delhi NCR |
+| Religious places | Tirumala Tirupati Temple and Shri Jagannath Temple |
+| Educational institutions | Schools and colleges |
+| Commercial areas | Restaurants, malls, and shopping districts |
 
+---
 
-The six major reasons the problem persists
+## 3. Existing Systems and Limitations
 
-1. Limited road infrastructure
-2. Limited manpower
-3. Unpredictable vehicle movement
-4. Poor coordination
-5. Parking and roadside stopping
-6. Lack of integrated traffic analysis
+| Existing solution | What it does | Limitation |
+|---|---|---|
+| CCTV cameras | Monitor roads visually | Requires manual observation and interpretation. |
+| Traffic police | Manage traffic at junctions | Limited manpower prevents continuous monitoring across every road. |
+| Google Maps | Displays traffic conditions and navigation routes | Does not produce a venue-specific traffic-management plan for authorities. |
+| Traffic barricades | Restrict or redirect vehicles | May transfer congestion to neighbouring roads. |
+| Parking management | Organises parking | Does not necessarily coordinate surrounding road traffic. |
+| Traffic advisories | Inform the public about diversions | May become outdated during rapidly changing conditions. |
 
+---
 
-Problem Statement
+## 4. Major Reasons the Problem Persists
 
-High-traffic locations such as stadiums, concert venues, religious places, educational institutions and commercial areas frequently experience severe vehicle congestion during peak hours and mass gatherings. Sudden increases in vehicle movement, limited road capacity, inadequate parking facilities and inefficient traffic distribution make it difficult for traffic managers to identify congestion hotspots and manage vehicle movement effectively.
+| # | Root cause | Description |
+|---:|---|---|
+| 1 | Limited road infrastructure | Available roads, junctions, and exits have limited capacity. |
+| 2 | Limited manpower | Traffic personnel cannot monitor every location continuously. |
+| 3 | Unpredictable vehicle movement | Sudden increases in traffic can overload routes with little warning. |
+| 4 | Poor coordination | Road sections and exits are often managed as separate areas. |
+| 5 | Parking and roadside stopping | Vehicles entering, exiting, or stopping can block active traffic lanes. |
+| 6 | Lack of integrated traffic analysis | Separate surveillance and operational systems do not provide a unified view. |
 
-Existing traffic-management arrangements often rely on manual monitoring, temporary diversions and separate surveillance systems, which may not provide a unified, data-driven understanding of traffic conditions.
+---
 
-Therefore, there is a need for an AI-based traffic analysis and decision-support system that uses computer vision to detect, track and count vehicles, estimate traffic density and speed, identify congestion hotspots, analyse historical traffic patterns and recommend suitable alternative routes to assist traffic authorities in improving traffic flow.
+## 5. Problem Statement
 
+High-traffic locations such as stadiums, concert venues, religious places, educational institutions, and commercial areas frequently experience severe congestion during peak hours and mass gatherings.
 
+Sudden increases in vehicle movement, limited road capacity, inadequate parking, and inefficient traffic distribution make it difficult for traffic managers to identify congestion hotspots and manage vehicle movement effectively.
 
-Existing traffic-management methods and how our project can help
+Existing arrangements often rely on manual monitoring, temporary diversions, and separate surveillance systems. These methods may not provide a unified, data-driven understanding of traffic conditions.
 
-|  No. |  Existing method used to manage traffic  |  Problems still faced  |  How our project can help  |
-|  1  |	 Traffic police manually manage traffic at junctions  |  Limited manpower; officers cannot continuously monitor every road  |  Analyse traffic videos and identify congested junctions where attention is needed  |
-|  2  |	 CCTV cameras monitor roads  |  Footage may require manual observation; cameras alone do not automatically provide traffic analytics  |	Apply AI to detect, track and count vehicles in recorded footage  |
-|  3  |  Temporary road closures after concerts or matches  |  Congestion can shift to neighbouring roads  |  Compare traffic levels on available routes and suggest alternatives for approval  |
-|  4  |	 One-way traffic arrangements  |  May improve flow in one direction but create congestion elsewhere |	Analyse vehicle movement and traffic buildup across configured road sections |
-|  5  |	 Traffic diversions during festivals and religious events  |	Diversions may become overloaded as more vehicles arrive |	Identify high-traffic routes and compare alternative approved paths  |
-|  6  | 	Parking attendants and designated parking areas  |  Parking entrances and exits can create vehicle queues	| Estimate parking occupancy and analyse vehicle queues near parking areas  |
-|  7  |	 Traffic signals with fixed timings  |  Signal timings may not reflect sudden changes in traffic volume  | 	Measure vehicle counts and provide data to support signal-timing decisions  |
-|  8  |	 Public traffic advisories through websites, apps and signboards  |  Information may become outdated as traffic conditions change  |  Generate updated traffic analysis and recommendations for a traffic manager to publish  |
-|  9  | 	Google Maps and other navigation platforms | Individual drivers may be routed differently, but venue-specific traffic distribution still requires operational planning  |  Provide a venue-specific congestion dashboard and suggested vehicle distribution routes  |
-|  10  |  Additional roads, flyovers and infrastructure expansion  |  Expensive, time-consuming and constrained by available land | Help managers make better use of existing roads through traffic analysis and route comparison  |
-|  11  |  No-parking enforcement and roadside vehicle removal  | 	Vehicles may continue stopping near gates, restaurants and event venues  |  Identify recurring congestion zones associated with roadside stopping and parking  |
-|  12  |  Public transport, shuttle buses and park-and-ride facilities  |	Not all visitors use public transport; last-mile access may remain congested  |  Analyse traffic volume and peak periods to support shuttle and parking planning  |
+**Therefore, an AI-based traffic analysis and decision-support system is required.** The system should use computer vision to detect, track, and count vehicles, estimate traffic density and speed, identify congestion hotspots, analyse historical patterns, and recommend suitable alternative routes.
 
+---
 
+## 6. Existing Methods and Proposed Contributions
 
-Location-wise problems, existing measures and our project
-|  Location  |	Who faces the problem? | What is currently done? |	Problems that continue |  Our project's contribution  |
-|  Stadiums after matches	|  Traffic police, spectators, nearby residents |	Traffic diversions, police deployment, designated parking	|  Thousands of vehicles leave together; exits and junctions get overloaded  |	Analyse outgoing vehicle flow, locate bottlenecks and recommend alternative exits  |
-|  Concert venues  |	Event organisers, police, visitors, taxi drivers  | 	Traffic advisories, public transport, parking arrangements  |	Sudden traffic surge, long pickup queues, poor coordination  |	Analyse traffic buildup and suggest better vehicle distribution  |
-|  Temples and pilgrimage sites  | 	Traffic police, temple management, pilgrims	 |  Shuttle buses, parking hubs, restricted vehicle access, diversions  |	Festival surges, narrow roads, limited parking, pedestrian-vehicle conflict  |	Identify congested access roads and support parking and route planning  |
-|  Schools  |	School management, traffic wardens, parents  |	Pickup/drop-off zones, school buses, traffic wardens  | 	Vehicles stop at gates, queues spill onto public roads  |	Analyse peak-hour traffic and suggest improved pickup/drop-off arrangements  |
-|  Colleges  |	Campus administrators, students, security  |	Parking allocation, gate management, manual traffic regulation  |	Limited gates, two-wheeler accumulation, simultaneous departures  | 	Analyse entry/exit counts, peak periods and internal road congestion  |
-|  Restaurants  |	Restaurant owners, delivery riders, customers  |	Parking attendants, roadside restrictions, designated pickup zones  |	Delivery pickups and customer parking block road space  |	Identify recurring congestion near pickup zones and parking entrances  |
-|  Shopping malls  |	Mall management, traffic police, customers  |	Parking guidance, attendants, traffic signals, separate entrances  |	Parking queues overflow onto nearby roads  |	Estimate parking occupancy, queue length and traffic buildup  |
-|  Railway stations and bus terminals  |	Transport operators, police, commuters  |	Passenger pickup zones, traffic diversions, public transport arrangements  |	Autos, taxis, buses and private vehicles compete for limited space  |	Analyse vehicle queues and identify overloaded pickup/drop-off areas  |
-|  Large festivals and public gatherings  |	Event organisers, police, municipal authorities	 | Barricades, crowd-control plans, temporary routes, parking hubs  |	Sudden changes in movement, coordination difficulties, congestion spreading across several roads  |	Analyse road traffic buildup and support decisions about alternative routes and vehicle distribution  |
+| # | Existing method | Problem still faced | How the project can help |
+|---:|---|---|---|
+| 1 | Manual traffic control at junctions | Limited manpower and inconsistent coverage | Identify congested junctions that need attention. |
+| 2 | CCTV monitoring | Footage requires manual observation | Automatically detect, track, and count vehicles. |
+| 3 | Temporary road closures after events | Congestion shifts to neighbouring roads | Compare route conditions and suggest alternatives for approval. |
+| 4 | One-way traffic arrangements | Improvements in one direction may cause congestion elsewhere | Analyse vehicle movement and buildup across configured road sections. |
+| 5 | Diversions during festivals | Diversion routes may become overloaded | Identify high-traffic routes and compare approved alternatives. |
+| 6 | Parking attendants | Parking queues may spill onto public roads | Estimate occupancy and analyse queues near entrances and exits. |
+| 7 | Fixed-time traffic signals | Signal timings may not respond to sudden volume changes | Provide vehicle counts and congestion data to support signal decisions. |
+| 8 | Public traffic advisories | Published information may quickly become outdated | Generate refreshed analysis for authorities to review and publish. |
+| 9 | Google Maps and navigation platforms | Individual routing does not coordinate venue-wide operations | Provide a venue-specific congestion dashboard and route-distribution plan. |
+| 10 | Roads and infrastructure expansion | Expensive, time-consuming, and land-intensive | Improve use of existing roads through analysis and route comparison. |
+| 11 | No-parking enforcement | Vehicles continue stopping near gates and pickup zones | Identify recurring congestion associated with roadside stopping. |
+| 12 | Public transport and park-and-ride facilities | Last-mile traffic and uneven usage remain problematic | Analyse peak periods and support shuttle and parking planning. |
 
-3. Problems that still continue and our project's proposed solutions
-This table is useful for your Problem Identification and Proposed Solution section.
-|  Continuing problem  |	Why existing measures may not be enough  |	Our proposed solution  |	Expected benefit  |
-|  Sudden increase in vehicles  |	Manual monitoring may not identify every congestion hotspot quickly  |	Automatic vehicle counting and traffic-volume analysis  |	Faster identification of heavy traffic  |
-|  Congestion at a particular exit  |	Police may be managing several exits simultaneously  |	Analyse each monitored exit and identify bottlenecks  | 	Better allocation of traffic-management attention  |
-|  Traffic spillover to nearby roads  | 	Diverting vehicles without checking neighbouring routes can shift congestion  | 	Compare configured alternative routes and their observed traffic conditions  |	More informed diversion decisions  |
-|  Lack of traffic statistics  |	CCTV footage is often viewed primarily for monitoring and security  |	Generate counts, density estimates and historical summaries  |	Data-driven traffic planning  |
-|  Repeated congestion at the same time  |	Temporary traffic arrangements may not use historical patterns effectively  |	Store and compare traffic data from previous events or peak periods  |	Better preparation for future events  |
-|  Limited visibility of parking queues  |	Parking attendants may know their own lot but not the surrounding road conditions  |	Analyse traffic near parking entrances and exits  |	Better parking access planning  |
-Manual traffic analysis  |	Manually counting vehicles from long videos is time-consuming  |	AI detection, tracking and automated counting  |	 Reduced manual analysis effort  |
-Poor coordination between road sections  |	Separate road observations may not be available in one place  | 	Display configured road sections on one dashboard  |	Easier overview for traffic managers  |
-Public information is not always updated  |	Conditions may change after a diversion or advisory is issued  |	Provide refreshed traffic analysis for authorities to review and publish  |	Better-informed and more timely traffic guidance  |
-Insufficient evidence for planning  |	Authorities may need to observe repeated congestion before deciding on improvements  |	Provide historical traffic charts and hotspot reports  |	 Better planning for future events and road improvements  |
+---
+
+## 7. Location-Specific Problems and Proposed Contributions
+
+| Location | People affected | Current measures | Remaining problem | Project contribution |
+|---|---|---|---|---|
+| Stadiums | Police, spectators, nearby residents | Diversions, police deployment, designated parking | Mass vehicle departure overloads exits and junctions | Analyse outgoing flow, locate bottlenecks, and recommend alternative exits. |
+| Concert venues | Organisers, police, visitors, taxi drivers | Traffic advisories, public transport, parking arrangements | Sudden surges, long pickup queues, and poor coordination | Analyse vehicle buildup and support better vehicle distribution. |
+| Temples and pilgrimage sites | Police, temple management, pilgrims | Shuttles, parking hubs, restricted access, diversions | Festival surges, narrow roads, limited parking, pedestrian conflict | Identify congested access roads and support parking and route planning. |
+| Schools | Management, wardens, parents | Pickup and drop-off zones, buses, wardens | Vehicles stopping at gates create road queues | Analyse peak-hour traffic and improve pickup arrangements. |
+| Colleges | Administrators, students, security | Parking allocation and gate management | Limited gates and simultaneous departures create congestion | Analyse entry and exit counts, peak periods, and internal roads. |
+| Restaurants | Owners, delivery riders, customers | Parking attendants and pickup zones | Parking and deliveries block road space | Identify recurring congestion near pickup zones and parking entrances. |
+| Shopping malls | Management, police, customers | Parking guidance, attendants, and signals | Parking queues spill onto nearby roads | Estimate parking occupancy, queue length, and traffic buildup. |
+| Railway stations and bus terminals | Operators, police, commuters | Pickup zones, diversions, public transport | Multiple vehicle types compete for limited space | Analyse vehicle queues and identify overloaded pickup areas. |
+| Festivals and public gatherings | Organisers, police, municipal authorities | Barricades, temporary routes, parking hubs | Movement changes rapidly and congestion spreads | Analyse road buildup and support route and distribution decisions. |
+
+---
+
+## 8. Continuing Problems and Proposed Solutions
+
+| Continuing problem | Why existing measures may fail | Proposed solution | Expected benefit |
+|---|---|---|---|
+| Sudden increase in vehicles | Manual monitoring may miss congestion hotspots | Automatic vehicle counting and volume analysis | Faster identification of heavy traffic |
+| Congestion at a particular exit | Police may manage multiple exits simultaneously | Analyse every monitored exit and rank bottlenecks | Better allocation of traffic-management attention |
+| Traffic spillover | Diversions may overload neighbouring roads | Compare alternative routes and their observed conditions | More informed diversion decisions |
+| Lack of traffic statistics | CCTV footage is mainly used for security or monitoring | Generate counts, density estimates, and historical summaries | Data-driven traffic planning |
+| Repeated congestion | Temporary arrangements may ignore previous patterns | Store and compare data across events and peak periods | Better preparation for future events |
+| Limited parking-queue visibility | Attendants may lack surrounding road information | Analyse traffic near parking entrances and exits | Better parking-access planning |
+| Manual traffic analysis | Counting vehicles manually is slow | Automated AI detection, tracking, and counting | Reduced manual analysis effort |
+| Poor coordination | Road observations remain separate | Display configured road sections on one dashboard | Easier operational overview |
+| Outdated public information | Conditions may change after a diversion is issued | Provide refreshed analysis for authorities to review and publish | Timelier and more accurate guidance |
+| Insufficient planning evidence | Authorities may lack repeated congestion records | Provide hotspot reports and historical traffic charts | Better evidence for planning road improvements |
