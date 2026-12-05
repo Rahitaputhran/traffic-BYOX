@@ -31,3 +31,7 @@ Traffic authorities need an AI-based traffic analysis and decision-support syste
 
 **Objective**
 Give traffic authorities a single, data-driven view of traffic conditions. This will let them make timely, informed decisions that reduce congestion and improve the flow of traffic.
+
+
+<img width="1382" height="862" alt="image" src="https://github.com/user-attachments/assets/68b87bb1-3b9e-473d-b357-f92e68ee6dde" />
+
