@@ -47,6 +47,7 @@ The system has six layers. Video sources feed the Computer Vision Layer, which p
 
 ![Figure 1: High-level system architecture](traffic_system_architecture.png)
 ![alt text](image.png)
+<img width="1382" height="862" alt="High-level system architecture" src="https://github.com/user-attachments/assets/68b87bb1-3b9e-473d-b357-f92e68ee6dde" />
 
 *Figure 1: High-level system architecture*
 
