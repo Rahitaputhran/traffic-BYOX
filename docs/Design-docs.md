@@ -45,13 +45,7 @@ At high-traffic locations, sudden surges in vehicles, limited road capacity and 
 
 The system has six layers. Video sources feed the Computer Vision Layer, which produces per-vehicle and per-zone measurements. The Analytics Layer turns these into congestion levels and patterns. The Decision Support Layer generates alerts and route recommendations. All results are stored in the Data Storage Layer and delivered to users through the Backend API and Dashboard.
 
-![Figure 1: High-level system architecture](traffic_system_architecture.png)
-
 <img width="833" height="510" alt="Screenshot 2026-12-06 144231" src="https://github.com/user-attachments/assets/7e268571-e28f-4612-bee8-31f38562e879" />
-
-![High-level system architecture](https://github.com/user-attachments/assets/7e268571-e28f-4612-bee8-31f38562e879)
-
-*Figure 1: High-level system architecture*
 
 ### 3.2 Layer Responsibilities
 
