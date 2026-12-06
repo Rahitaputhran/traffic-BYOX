@@ -109,3 +109,110 @@ Existing arrangements often rely on manual monitoring, temporary diversions, and
 | Poor coordination | Road observations remain separate | Display configured road sections on one dashboard | Easier operational overview |
 | Outdated public information | Conditions may change after a diversion is issued | Provide refreshed analysis for authorities to review and publish | Timelier and more accurate guidance |
 | Insufficient planning evidence | Authorities may lack repeated congestion records | Provide hotspot reports and historical traffic charts | Better evidence for planning road improvements |
+
+
+# Existing Traffic Management Systems vs Proposed Project
+
+## 1. Introduction
+
+Traffic management systems are already widely used to monitor vehicles, identify congestion, manage road traffic and provide route guidance. Technologies such as CCTV surveillance, traffic sensors, Intelligent Traffic Management Systems (ITMS) and navigation applications help authorities and commuters manage traffic conditions.
+
+Our project does not aim to replace existing traffic management systems or claim that AI-based vehicle detection and congestion monitoring are entirely new technologies. Instead, it focuses on the specific problem of sudden traffic surges around high-traffic venues and public gathering locations.
+
+## 2. Existing Systems vs Proposed Project
+
+| Existing Traffic Management Systems | Proposed Project |
+|---|---|
+| CCTV cameras and traffic sensors monitor road conditions and vehicle movement. | Analyses traffic videos using computer vision techniques. |
+| Traffic police and authorities manually manage diversions and congestion in many situations. | Identifies congestion hotspots using vehicle analytics. |
+| Navigation applications suggest routes using available traffic information. | Analyses congestion around specific high-traffic venues and compares possible alternative routes. |
+| Large-scale ITMS solutions support city-wide traffic monitoring and control. | Develops a focused, lower-complexity decision-support prototype for event and venue traffic. |
+| Traffic monitoring, planning and coordination may involve multiple tools and teams. | Integrates vehicle detection, tracking, counting, density analysis, historical patterns and route suggestions into a unified workflow. |
+
+## 3. Problem Addressed by the Proposed Project
+
+The proposed project focuses on sudden traffic surges around high-traffic locations such as:
+
+- Concerts and sports events
+- Temples and religious places
+- Colleges and schools
+- Restaurants and crowded public venues
+- Large public gatherings and event locations
+
+At these locations, a large number of vehicles may arrive or leave within a short period, causing congestion, long queues and uneven traffic distribution.
+
+The main challenge is not simply detecting vehicles or monitoring traffic. It is understanding where congestion is building, identifying traffic bottlenecks, analysing vehicle movement patterns and helping traffic managers evaluate possible alternatives for better traffic distribution.
+
+For example, after a large event, many vehicles may leave simultaneously. One exit or connecting road may become overloaded while another route may have relatively less traffic. The proposed system aims to analyse vehicle flow, identify congestion hotspots and provide decision-support insights that may help traffic managers consider better route distribution.
+
+## 4. Proposed System Workflow
+
+The proposed system combines multiple traffic-analysis stages into a single decision-support workflow.
+
+```text
+             Traffic Video Input
+                     |
+                     v
+           AI-Based Vehicle Analysis
+                     |
+        +------------+------------+
+        |            |            |
+        v            v            v
+    Detection     Tracking      Counting
+        |            |            |
+        +------------+------------+
+                     |
+                     v
+          Traffic Analytics
+                     |
+        +------------+------------+
+        |            |            |
+        v            v            v
+     Density       Speed       Congestion
+     Analysis    Estimation    Detection
+        |            |            |
+        +------------+------------+
+                     |
+                     v
+          Historical Pattern Analysis
+                     |
+                     v
+           Congestion Hotspot Analysis
+                     |
+                     v
+          Alternative Route Evaluation
+                     |
+                     v
+           Traffic Decision Support
+                     |
+                     v
+          Dashboard for Traffic Managers
+```
+
+## 5. Proposed Project Contribution
+
+The proposed project aims to integrate the following capabilities into a single venue-focused traffic analysis and decision-support prototype:
+
+- Vehicle detection and classification
+- Vehicle tracking across video frames
+- Incoming and outgoing vehicle counting
+- Traffic density analysis
+- Speed estimation where camera calibration and suitable footage are available
+- Congestion and hotspot identification
+- Historical traffic pattern analysis
+- Alternative route evaluation and suggestions
+- Dashboard-based presentation of traffic analytics
+
+The main contribution is the integration of these analytical stages into a focused system that studies traffic surges around high-traffic venues and supports traffic managers in making informed decisions.
+
+## 6. Existing System Limitations and Research Gap
+
+Existing traffic management technologies already provide vehicle monitoring, traffic analysis, congestion detection and route guidance. However, the proposed project focuses on the specific application of combining video-based traffic analytics, venue-level congestion analysis, historical pattern identification and alternative route evaluation into a single decision-support prototype.
+
+The project aims to explore how these capabilities can be integrated into a relatively simple system that can analyse recorded traffic footage and provide useful insights for traffic managers without requiring a large city-wide traffic infrastructure.
+
+## 7. Conclusion
+
+The proposed project does not claim to introduce entirely new traffic monitoring technologies. Its contribution lies in applying and integrating existing computer vision and traffic analysis techniques to address sudden traffic surges around high-traffic venues.
+
+By combining vehicle detection, tracking, counting, density analysis, congestion identification, historical pattern analysis and alternative route evaluation, the system aims to provide a focused decision-support solution that helps traffic managers better understand congestion and consider improved traffic distribution strategies.
