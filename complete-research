@@ -292,23 +292,9 @@ The system should be tested using videos representing different traffic conditio
 | Very heavy traffic | 70 | High |
 | Camera disconnected | No Data | No classification |
 
-### Performance Evaluation
 
-The team should evaluate:
-
-- Vehicle detection accuracy.
-- Vehicle counting accuracy.
-- Duplicate counting.
-- Tracking consistency.
-- Traffic-classification correctness.
-- Video-processing speed.
-- Dashboard update latency.
-- Camera connection reliability.
-
-The AI-generated counts should be compared with manually verified counts from the same video footage.
 
 ---
-
 ## 15. Future Scope
 
 | # | Future feature | Purpose |
