@@ -1,1 +1,100 @@
 
+from fastapi import FastAPI, HTTPException, UploadFile, File
+from pydantic import BaseModel
+import function as f
+import shutil
+import os
+
+app = FastAPI(title="CampusFlow")
+
+class ParkingSpaceRequest(BaseModel):
+    space_number: int
+    coordinates: list
+
+class ParkingConfigureRequest(BaseModel):
+    spaces: list[ParkingSpaceRequest]
+
+class ParkingProcessRequest(BaseModel):
+    occupied_spaces: int
+
+@app.post("/videos/upload")
+def upload_video(module_type: str, file: UploadFile = File(...)):
+    if module_type not in ["traffic", "parking"]:
+        raise HTTPException(status_code=400, detail="Invalid module type")
+    folder = "uploads/traffic" if module_type == "traffic" else "uploads/parking"
+    file_path = os.path.join(folder, file.filename)
+    with open(file_path, "wb") as video:
+        shutil.copyfileobj(file.file, video)
+    video_id = f.upload_video(file.filename, file_path, module_type)
+    return {"message": "Video uploaded", "video_id": video_id}
+
+@app.get("/videos")
+def list_videos():
+    return f.get_all_videos()
+
+@app.get("/videos/{video_id}")
+def video_details(video_id: int):
+    video = f.get_video(video_id)
+    if video is None:
+        raise HTTPException(status_code=404, detail="Video not found")
+    return video
+
+@app.post("/traffic/process/{video_id}")
+def process_traffic(video_id: int):
+    video = f.get_video(video_id)
+    if video is None or video["module_type"] != "traffic":
+        raise HTTPException(status_code=404, detail="Traffic video not found")
+    return {"message": "Connect YOLO and ByteTrack here", "video_id": video_id}
+
+@app.get("/traffic/summary/{video_id}")
+def traffic_summary(video_id: int):
+    result = f.get_traffic_summary(video_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Traffic results not found")
+    return result
+
+@app.get("/traffic/history")
+def traffic_history():
+    return f.get_traffic_history()
+
+@app.post("/parking/configure/{video_id}")
+def parking_configure(video_id: int, request: ParkingConfigureRequest):
+    spaces = []
+    for space in request.spaces:
+        spaces.append({
+            "space_number": space.space_number,
+            "coordinates": space.coordinates
+        })
+    result = f.configure_parking(video_id, spaces)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Parking video not found")
+    return {"message": "Parking configured", "total_spaces": result}
+
+@app.post("/parking/process/{video_id}")
+def parking_process(video_id: int, request: ParkingProcessRequest):
+    video = f.get_video(video_id)
+    if video is None or video["module_type"] != "parking":
+        raise HTTPException(status_code=404, detail="Parking video not found")
+    result = f.save_parking(video_id, request.occupied_spaces)
+    if result is None:
+        raise HTTPException(status_code=400, detail="Configure parking spaces first")
+    return {"message": "Parking results saved"}
+
+@app.get("/parking/summary/{video_id}")
+def parking_summary(video_id: int):
+    result = f.get_parking_summary(video_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Parking results not found")
+    return result
+
+@app.get("/parking/history")
+def parking_history():
+    return f.get_parking_history()
+
+@app.get("/dashboard/summary")
+def dashboard_summary():
+    return f.get_dashboard_summary()
+
+@app.get("/")
+def home():
+    return {"message": "CampusFlow backend is running"}
