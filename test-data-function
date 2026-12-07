@@ -1,1 +1,297 @@
 
+from sqlalchemy import create_engine, Column, Integer, String, Float, Boolean, ForeignKey
+from sqlalchemy.orm import declarative_base, sessionmaker
+from datetime import datetime
+import os
+
+engine = create_engine("sqlite:///campusflow.db")
+Base = declarative_base()
+Session = sessionmaker(bind=engine)
+
+os.makedirs("uploads/traffic", exist_ok=True)
+os.makedirs("uploads/parking", exist_ok=True)
+
+class Videos(Base):
+    __tablename__ = "videos"
+    id = Column(Integer, primary_key=True)
+    filename = Column(String)
+    filepath = Column(String)
+    module_type = Column(String)
+    status = Column(String, default="uploaded")
+    uploaded_at = Column(String, default=lambda: str(datetime.now()))
+
+class TrafficResults(Base):
+    __tablename__ = "traffic_results"
+    id = Column(Integer, primary_key=True)
+    video_id = Column(Integer, ForeignKey("videos.id"))
+    cars = Column(Integer, default=0)
+    motorcycles = Column(Integer, default=0)
+    buses = Column(Integer, default=0)
+    trucks = Column(Integer, default=0)
+    incoming = Column(Integer, default=0)
+    outgoing = Column(Integer, default=0)
+    average_speed = Column(Float, default=0)
+    density = Column(String)
+    congestion = Column(String)
+    processed_at = Column(String, default=lambda: str(datetime.now()))
+
+class TrafficHistory(Base):
+    __tablename__ = "traffic_history"
+    id = Column(Integer, primary_key=True)
+    video_id = Column(Integer, ForeignKey("videos.id"))
+    incoming = Column(Integer)
+    outgoing = Column(Integer)
+    average_speed = Column(Float)
+    density = Column(String)
+    congestion = Column(String)
+    recorded_at = Column(String, default=lambda: str(datetime.now()))
+
+class ParkingSpaces(Base):
+    __tablename__ = "parking_spaces"
+    id = Column(Integer, primary_key=True)
+    video_id = Column(Integer, ForeignKey("videos.id"))
+    space_number = Column(Integer)
+    coordinates = Column(String)
+    is_occupied = Column(Boolean, default=False)
+
+class ParkingResults(Base):
+    __tablename__ = "parking_results"
+    id = Column(Integer, primary_key=True)
+    video_id = Column(Integer, ForeignKey("videos.id"))
+    total_spaces = Column(Integer)
+    occupied_spaces = Column(Integer)
+    available_spaces = Column(Integer)
+    occupancy_percentage = Column(Float)
+    processed_at = Column(String, default=lambda: str(datetime.now()))
+
+class ParkingHistory(Base):
+    __tablename__ = "parking_history"
+    id = Column(Integer, primary_key=True)
+    video_id = Column(Integer, ForeignKey("videos.id"))
+    total_spaces = Column(Integer)
+    occupied_spaces = Column(Integer)
+    available_spaces = Column(Integer)
+    occupancy_percentage = Column(Float)
+    recorded_at = Column(String, default=lambda: str(datetime.now()))
+
+Base.metadata.create_all(engine)
+
+def upload_video(filename, filepath, module_type):
+    session = Session()
+    video = Videos(filename=filename, filepath=filepath, module_type=module_type)
+    session.add(video)
+    session.commit()
+    video_id = video.id
+    session.close()
+    return video_id
+
+def get_all_videos():
+    session = Session()
+    videos = session.query(Videos).all()
+    result = []
+    for video in videos:
+        result.append({
+            "id": video.id,
+            "filename": video.filename,
+            "module_type": video.module_type,
+            "status": video.status
+        })
+    session.close()
+    return result
+
+def get_video(video_id):
+    session = Session()
+    video = session.get(Videos, video_id)
+    if video is None:
+        session.close()
+        return None
+    result = {
+        "id": video.id,
+        "filename": video.filename,
+        "filepath": video.filepath,
+        "module_type": video.module_type,
+        "status": video.status
+    }
+    session.close()
+    return result
+
+def update_video(video_id, status):
+    session = Session()
+    video = session.get(Videos, video_id)
+    if video is None:
+        session.close()
+        return None
+    video.status = status
+    session.commit()
+    session.close()
+    return True
+
+def save_traffic(video_id, cars, motorcycles, buses, trucks, incoming, outgoing, speed, density, congestion):
+    session = Session()
+    result = TrafficResults(
+        video_id=video_id,
+        cars=cars,
+        motorcycles=motorcycles,
+        buses=buses,
+        trucks=trucks,
+        incoming=incoming,
+        outgoing=outgoing,
+        average_speed=speed,
+        density=density,
+        congestion=congestion
+    )
+    session.add(result)
+    history = TrafficHistory(
+        video_id=video_id,
+        incoming=incoming,
+        outgoing=outgoing,
+        average_speed=speed,
+        density=density,
+        congestion=congestion
+    )
+    session.add(history)
+    session.commit()
+    session.close()
+    return True
+
+def get_traffic_summary(video_id):
+    session = Session()
+    result = session.query(TrafficResults).filter(TrafficResults.video_id == video_id).first()
+    if result is None:
+        session.close()
+        return None
+    data = {
+        "cars": result.cars,
+        "motorcycles": result.motorcycles,
+        "buses": result.buses,
+        "trucks": result.trucks,
+        "incoming": result.incoming,
+        "outgoing": result.outgoing,
+        "average_speed": result.average_speed,
+        "density": result.density,
+        "congestion": result.congestion
+    }
+    session.close()
+    return data
+
+def get_traffic_history():
+    session = Session()
+    records = session.query(TrafficHistory).all()
+    result = []
+    for record in records:
+        result.append({
+            "video_id": record.video_id,
+            "incoming": record.incoming,
+            "outgoing": record.outgoing,
+            "average_speed": record.average_speed,
+            "density": record.density,
+            "congestion": record.congestion,
+            "recorded_at": record.recorded_at
+        })
+    session.close()
+    return result
+
+def configure_parking(video_id, spaces):
+    session = Session()
+    video = session.get(Videos, video_id)
+    if video is None or video.module_type != "parking":
+        session.close()
+        return None
+    session.query(ParkingSpaces).filter(ParkingSpaces.video_id == video_id).delete()
+    for space in spaces:
+        session.add(ParkingSpaces(
+            video_id=video_id,
+            space_number=space["space_number"],
+            coordinates=str(space["coordinates"])
+        ))
+    session.commit()
+    session.close()
+    return len(spaces)
+
+def get_parking_spaces(video_id):
+    session = Session()
+    spaces = session.query(ParkingSpaces).filter(ParkingSpaces.video_id == video_id).all()
+    result = []
+    for space in spaces:
+        result.append({
+            "space_number": space.space_number,
+            "coordinates": space.coordinates,
+            "is_occupied": space.is_occupied
+        })
+    session.close()
+    return result
+
+def save_parking(video_id, occupied):
+    session = Session()
+    spaces = session.query(ParkingSpaces).filter(ParkingSpaces.video_id == video_id).all()
+    total = len(spaces)
+    if total == 0 or occupied > total:
+        session.close()
+        return None
+    for i, space in enumerate(spaces):
+        space.is_occupied = i < occupied
+    available = total - occupied
+    percentage = (occupied / total) * 100
+    result = ParkingResults(
+        video_id=video_id,
+        total_spaces=total,
+        occupied_spaces=occupied,
+        available_spaces=available,
+        occupancy_percentage=percentage)
+    session.add(result)
+    session.add(ParkingHistory(
+        video_id=video_id,
+        total_spaces=total,
+        occupied_spaces=occupied,
+        available_spaces=available,
+        occupancy_percentage=percentage
+    ))
+    session.commit()
+    session.close()
+    return True
+
+def get_parking_summary(video_id):
+    session = Session()
+    result = session.query(ParkingResults).filter(ParkingResults.video_id == video_id).first()
+    if result is None:
+        session.close()
+        return None
+    data = {
+        "total_spaces": result.total_spaces,
+        "occupied_spaces": result.occupied_spaces,
+        "available_spaces": result.available_spaces,
+        "occupancy_percentage": result.occupancy_percentage
+    }
+    session.close()
+    return data
+
+def get_parking_history():
+    session = Session()
+    records = session.query(ParkingHistory).all()
+    result = []
+    for record in records:
+        result.append({
+            "video_id": record.video_id,
+            "total_spaces": record.total_spaces,
+            "occupied_spaces": record.occupied_spaces,
+            "available_spaces": record.available_spaces,
+            "occupancy_percentage": record.occupancy_percentage,
+            "recorded_at": record.recorded_at
+        })
+    session.close()
+    return result
+
+def get_dashboard_summary():
+    session = Session()
+    traffic = session.query(TrafficResults).all()
+    parking = session.query(ParkingResults).all()
+    result = {
+        "total_traffic_records": len(traffic),
+        "total_incoming": sum(x.incoming for x in traffic),
+        "total_outgoing": sum(x.outgoing for x in traffic),
+        "total_parking_spaces": sum(x.total_spaces for x in parking),
+        "occupied_spaces": sum(x.occupied_spaces for x in parking),
+        "available_spaces": sum(x.available_spaces for x in parking)
+    }
+    session.close()
+    return result
