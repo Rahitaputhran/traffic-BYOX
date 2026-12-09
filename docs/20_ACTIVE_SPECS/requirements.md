@@ -216,4 +216,13 @@ Priority levels: **P0** = must have, **P1** = should have, **P2** = nice to have
 ### 11.1 Assumptions
 
 - Camera feeds are available with a stable network connection.
-- Cameras are fixed and have a clear view of the
+- Cameras are fixed and have a clear view of the monitored road sections.
+- Road network map data is available for the area around the venue.
+- Traffic authorities will act on the system's recommendations.
+
+### 11.2 Constraints
+
+•	Detection accuracy may drop at night, in rain or under heavy occlusion.
+•	Real-time processing of several streams requires GPU hardware.
+•	Speed estimation requires one-time calibration of each camera.
+•	Recommendations are limited to the road network that is mapped and monitored.
