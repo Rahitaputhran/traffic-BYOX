@@ -217,12 +217,13 @@ Priority levels: **P0** = must have (core analysis and routing pipeline), **P1**
 ### 11.1 Assumptions
 
 - Camera feeds are available with a stable network connection.
-- Cameras are fixed and have a clear view of the monitored road segment with minimal occlusion.
+- Cameras are fixed and have a clear view of the monitored road sections.
+- Road network map data is available for the area around the venue.
+- Traffic authorities will act on the system's recommendations.
 
 ### 11.2 Constraints
 
-- **Existing footage first:** Development and demos use recorded video clips first, with live CCTV/RTSP streams added where authorised.
-- **No new camera hardware:** The system works with existing cameras and recorded video only.
-- **Hardware limits:** Development runs on standard laptops/desktops; a GPU is required for >= 15 FPS real-time processing.
-- **Privacy:** Faces and number plates are never stored; only anonymous, aggregated traffic metrics are retained.
-- **Timeline:** Features are delivered incrementally by priority (P0 core pipeline first, followed by P1 GUI simulation).
+•	Detection accuracy may drop at night, in rain or under heavy occlusion.
+•	Real-time processing of several streams requires GPU hardware.
+•	Speed estimation requires one-time calibration of each camera.
+•	Recommendations are limited to the road network that is mapped and monitored.
