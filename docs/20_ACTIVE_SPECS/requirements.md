@@ -78,6 +78,7 @@ Turn existing camera footage into a single, live, data-driven picture of traffic
 - Storage of traffic metrics and historical trend analysis
 - Alternative route recommendation
 - Web-based dashboard and reports for traffic authorities
+- **P1 Scope — GUI Simulation:** Interactive web-based GUI simulation allowing operators to replay or simulate traffic flows, congestion hotspots, alerts, and route recommendations in the dashboard UI.
 
 ### 5.2 Out of Scope
 
@@ -117,7 +118,7 @@ Turn existing camera footage into a single, live, data-driven picture of traffic
 
 ## 8. Functional Requirements
 
-Priority levels: **P0** = must have, **P1** = should have, **P2** = nice to have.
+Priority levels: **P0** = must have (core analysis and routing pipeline), **P1** = should have (**GUI simulation** and supporting dashboard, multi-camera, reporting, and access-control features), **P2** = nice to have.
 
 ### 8.1 Video Input
 
@@ -216,4 +217,12 @@ Priority levels: **P0** = must have, **P1** = should have, **P2** = nice to have
 ### 11.1 Assumptions
 
 - Camera feeds are available with a stable network connection.
-- Cameras are fixed and have a clear view of the
+- Cameras are fixed and have a clear view of the monitored road segment with minimal occlusion.
+
+### 11.2 Constraints
+
+- **Existing footage first:** Development and demos use recorded video clips first, with live CCTV/RTSP streams added where authorised.
+- **No new camera hardware:** The system works with existing cameras and recorded video only.
+- **Hardware limits:** Development runs on standard laptops/desktops; a GPU is required for >= 15 FPS real-time processing.
+- **Privacy:** Faces and number plates are never stored; only anonymous, aggregated traffic metrics are retained.
+- **Timeline:** Features are delivered incrementally by priority (P0 core pipeline first, followed by P1 GUI simulation).

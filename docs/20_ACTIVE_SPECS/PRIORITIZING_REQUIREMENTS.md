@@ -9,7 +9,7 @@ This is the single requirements list for the project. It merges four source docu
 | Priority | Meaning | Delivery Rule |
 |---|---|---|
 | P0 – Must Have | The system does not work without it. | Required for the first working release. |
-| P1 – Should Have | Important, but the core pipeline runs without it. | Build after all P0 items work end to end. |
+| P1 – Should Have | **GUI simulation** & supporting features; the core pipeline runs without it. | Build the interactive web GUI simulation and supporting features after all P0 items work end to end. |
 | P2 – Nice to Have | Future scope or extensions. | Build only if time allows. |
 
 ### Source Documents
@@ -35,8 +35,6 @@ Each requirement has a stable ID by area:
 - PK – Parking
 - EX – External integration
 
-**Note:** The PRD file ends partway through section 11 (Assumptions), so its assumptions and constraints are not included here.
-
 ---
 
 ## Decisions to Resolve
@@ -56,7 +54,7 @@ The source documents disagree on six points. This document follows the PRD on ea
 
 # P0 – Must Have
 
-**29 requirements.** Together they take a camera feed or video through to live congestion levels, alerts and a recommended route on the dashboard.
+**26 requirements.** Together they take a camera feed or video through to live congestion levels, alerts and a recommended route on the dashboard. Low-level upload/CRUD hygiene (file validation, location metadata CRUD, upload status tracking) is treated as baseline engineering hygiene rather than P0 product scope.
 
 ## Video Input and Locations
 
@@ -64,9 +62,6 @@ The source documents disagree on six points. This document follows the PRD on ea
 |---|---|---|
 | VI-01 | Accept live video streams (RTSP / HTTP) from IP and CCTV cameras. | PRD FR-01 |
 | VI-02 | Accept uploaded recorded video files (MP4, AVI) for offline analysis. | PRD FR-02, PR M1 |
-| VI-03 | Check uploaded videos for supported format and readability; reject invalid files without crashing the backend. | PR M1, PR NFR |
-| VI-04 | Create and list monitored locations with a type (stadium, concert venue, temple, school, college, restaurant, mall, station). | PR M1 |
-| VI-05 | Store each video's location, upload date and processing status; show the status and any processing errors. | PR M1, PR Add. |
 | VI-06 | Let the user pick a stored video to analyse. | PR M1 |
 | VI-07 | Let an administrator add cameras and mark each camera's monitoring zones (region of interest) and counting lines. | PRD US-07, PR Add., RS |
 
@@ -121,7 +116,7 @@ The source documents disagree on six points. This document follows the PRD on ea
 
 # P1 – Should Have
 
-**20 requirements.** They add multi-camera use, trend analysis, richer route comparison, reports and user accounts.
+**P1 Scope: GUI Simulation (20 requirements).** P1 covers the interactive web-based GUI simulation (visualizing simulated and recorded traffic feeds, congestion levels, alerts, and route comparisons on the dashboard) alongside multi-camera use, trend analysis, richer route comparison, reports and user accounts.
 
 ## Video Input and Counting
 
@@ -263,8 +258,8 @@ The planned APIs and tables cover most P0 needs, but three P0 areas and login ha
 
 | Endpoint | Purpose | Priority |
 |---|---|---|
-| `POST /locations` | Create a monitored location | P0 |
-| `GET /locations` | List monitored locations | P0 |
+| `POST /locations` | Create a monitored location | Implementation support |
+| `GET /locations` | List monitored locations | Implementation support |
 | `POST /videos/upload/{location_id}` | Upload a traffic video | P0 |
 | `POST /traffic/process/{video_id}` | Run AI analysis on a video | P0 |
 | `GET /traffic/summary/{video_id}` | Get traffic analytics | P0 |
@@ -282,8 +277,8 @@ The planned APIs and tables cover most P0 needs, but three P0 areas and login ha
 
 | Table | Contents | Priority |
 |---|---|---|
-| `locations` | Monitored locations and their types | P0 |
-| `videos` | Uploaded videos and processing status | P0 |
+| `locations` | Monitored locations and their types | Implementation support |
+| `videos` | Uploaded videos and processing status | Implementation support |
 | `traffic_analytics` | Counts, density, speed estimates and congestion levels | P0 |
 | `road_segments` | Roads, distance, capacity and restrictions | P0 |
 | `route_recommendations` | Alternative routes, scores and reasons | P0 |

@@ -190,5 +190,4 @@ The full prioritised list is in `20_ACTIVE_SPECS/requirements.md`.
 ---
 
 **Document Status:** Discovery and validation
-
 **Project:** AI-Based Traffic Analysis and Decision-Support System
