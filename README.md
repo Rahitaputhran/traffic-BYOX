@@ -8,19 +8,17 @@ Traffic videos will be recorded using a mobile phone, transferred to a laptop an
 The objective is to simulate the video input required by the system and extract useful traffic and parking analytics.
 
 
-2. System Workflow
+. System Workflow
 
 Mobile Phone
      |
      | Record Traffic Videos
      v
-Video Transfer
+Video Transfer (USB / Google Drive)
      |
-     | USB Cable / Google Drive
      v
-Laptop
+Laptop (Video Storage)
      |
-     | Store Video Files
      v
 Python + OpenCV
      |
@@ -35,6 +33,10 @@ ByteTrack Vehicle Tracking
 Traffic and Parking Analytics
      |
      v
+FastAPI + SQLite
+     |
+     v
+CampusFlow Dashboard
 FastAPI + SQLite
      |
      v
