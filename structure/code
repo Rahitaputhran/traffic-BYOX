@@ -1,1 +1,58 @@
 
+import cv2
+import os
+
+# Create recordings folder
+os.makedirs("recordings", exist_ok=True)
+
+# Connect to camera
+camera = cv2.VideoCapture(0)
+
+if not camera.isOpened():
+    print("Camera not found")
+    exit()
+
+# Video settings
+fps = 20
+video = None
+
+print("Camera connected. Press Q to stop.")
+
+while True:
+    ret, frame = camera.read()
+
+    if not ret:
+        print("Unable to receive video")
+        break
+
+    # Get video dimensions
+    height, width = frame.shape[:2]
+
+    # Create video file
+    if video is None:
+        video = cv2.VideoWriter(
+            "recordings/traffic_video.mp4",
+            cv2.VideoWriter_fourcc(*"mp4v"),
+            fps,
+            (width, height)
+        )
+
+    # Save frame
+    video.write(frame)
+
+    # Display live camera
+    cv2.imshow("CampusFlow Camera", frame)
+
+    # Stop recording
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+# Release resources
+camera.release()
+
+if video is not None:
+    video.release()
+
+cv2.destroyAllWindows()
+
+print("Video saved successfully!")
