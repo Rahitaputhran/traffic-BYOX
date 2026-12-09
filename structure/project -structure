@@ -1,1 +1,8 @@
 
+camera_capture/
+│
+├── recordings/
+│
+├── camera.py
+│
+└── requirements.txt
