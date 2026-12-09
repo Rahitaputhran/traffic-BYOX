@@ -226,22 +226,8 @@ Occupancy Percentage =
 (Occupied Spaces / Total Spaces) * 100
 ```
 
-## 9. Expected Output
 
-After processing the videos, the system is expected to generate:
-
-| Output | Description |
-|---|---|
-| Processed Video | Video with vehicle detection annotations |
-| Vehicle Count | Number of unique vehicles detected |
-| Vehicle Classification | Category of detected vehicles |
-| Tracking IDs | IDs assigned to tracked vehicles |
-| Traffic Density | Low, Moderate or High |
-| Congestion Level | Normal, Moderate or Heavy |
-| Parking Occupancy | Percentage of occupied parking spaces |
-| Historical Data | Stored traffic and parking analytics |
-
-## 10. Limitations
+## . Limitations
 
 - The system depends on the quality of mobile phone recordings.
 - Camera movement may affect detection and tracking accuracy.
@@ -250,8 +236,4 @@ After processing the videos, the system is expected to generate:
 - Accurate speed estimation requires camera calibration.
 - Parking occupancy requires predefined parking-space regions.
 
-## 11. Expected Outcome
 
-A functional video acquisition pipeline that accepts traffic and parking videos recorded using a mobile phone, transfers them to a laptop, extracts video frames using OpenCV and sends them through the CampusFlow backend for vehicle detection, tracking and analytics.
-
-This approach provides a practical alternative to physical CCTV integration during the development and testing stages.
