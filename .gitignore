@@ -253,6 +253,8 @@ models/*.trt
 *.mkv
 *.mov
 data/**/*.ts
+recordings/
+outputs/
 
 # OS & Editor files
 .DS_Store

@@ -1,14 +1,17 @@
 # Automated Tests (`tests/`)
 
 ## Purpose
-Holds automated unit and integration tests for modules in `src/` (for example vehicle counting logic, PCU density weighting, Congestion Index calculation, route scoring, and FastAPI endpoints).
+Automated unit and integration tests for `src/vision/` and `src/analytics/` using Python's standard `unittest` framework (also compatible with `pytest`).
 
 ## How to Run
-From the repository root:
+From the repository root (`traffic-BYOX/`):
 
 ```powershell
-pytest tests
+python -m unittest discover -s tests -v
 ```
 
-## Naming Convention
-Name test files `test_<module>.py` (for example `test_congestion_index.py` or `test_api_health.py`) so `pytest` discovers them automatically.
+Or with `pytest` (if installed):
+
+```powershell
+pytest tests -v
+```

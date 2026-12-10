@@ -1,11 +1,12 @@
 # Team Notes (`notes/`)
 
 ## Purpose
-Stores internal team meeting notes, peer-review action items, and daily commitment logs separately from formal specifications in `docs/`.
+Stores mentor session transcripts, internal team meeting notes, and the evidence-backed daily commitment log separately from formal specifications in `docs/`.
 
 ## Contents
-- [daily-team-commitment-tracker.md](daily-team-commitment-tracker.md) — Daily team commitments and follow-up review log
+- [daily-team-commitment-tracker.md](daily-team-commitment-tracker.md) — Daily team commitments with verified PR/commit/file evidence
+- [2026-12-10-mentor-session.md](2026-12-10-mentor-session.md) — Wispr Flow transcript & action items from the 10 Dec 2026 mentor session
 
 ## Conventions
-- Use lowercase `kebab-case` filenames (for example `2026-12-09-team-sync.md`).
-- Review notes internally across the 3-person team; do not send notes or docs to mentors for approval.
+- Use lowercase `kebab-case` filenames (for example `2026-12-10-mentor-session.md`).
+- Attach session transcripts alongside commits after every mentor/team sync.

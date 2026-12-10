@@ -1,14 +1,11 @@
 # Source Code (`src/`)
 
 ## Purpose
-All production application code for **traffic-BYOX**, grouped into four clear modules matching the architecture in [design-doc.md](../docs/30_ARCHITECTURE/design-doc.md):
+Application code for **CampusFlow (`traffic-BYOX`)** P1, scoped to a single-laptop Python pipeline:
 
-| Folder | Role | Tech Stack |
+| Folder | Role | Status |
 |---|---|---|
-| `vision/` | Video ingestion, YOLO vehicle detection, ByteTrack tracking, line/zone counts, PCU density, homography speed | Python 3.11, OpenCV, Ultralytics YOLO, ByteTrack |
-| `analytics/` | Congestion Index, hotspot detection, TimescaleDB storage, route recommendation | Python 3.11, Redis Streams, NetworkX/OSMnx, Pandas |
-| `api/` | REST endpoints (`/api/*`) and live WebSocket (`/ws/live`) | FastAPI, Uvicorn, Pydantic |
-| `frontend/` | Interactive congestion map, camera feeds, alerts, and reports | React, Leaflet, Chart.js |
-
-## Architecture Note
-Keep frame decoding, detection, and tracking together inside `src/vision/`—publish only lightweight JSON zone/line metrics over Redis Streams, not raw video frames.
+| `vision/` | Prerecorded video frame extraction (`video_reader.py`) and OpenCV static image detection (`static_detector.py`) | Active P1 |
+| `analytics/` | Area-weighted congestion math model (`congestion_model.py`), fast decision engine (`decision_engine.py`), and 8:00–8:45 AM simulator (`simulator.py`) | Active P1 |
+| `api/` | Reserved for P2/P3 REST & WebSocket layer | Deferred (P2/P3) |
+| `frontend/` | Reserved for P2/P3 web dashboard | Deferred (P2/P3) |
